@@ -20,8 +20,8 @@ into the OS image — tools come from Homebrew, plugins and LSP servers from
   prettier), C/C++ (clangd + clang-format), JSON, YAML, TOML, Markdown.
   Missing one? `:LazyExtras` → `lang.*`, then `:Mason` to install the server.
 - **Search** — [fzf-lua](https://github.com/ibhagwan/fzf-lua) with ripgrep/fd
-- **AI** — [opencode.nvim](https://github.com/nickjvandyke/opencode.nvim)
-  talking to the local `opencode` daemon
+- **AI** — [codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim)
+  with a custom ACP adapter driving Hermes through the shell's profile hook
 - **Theme** — catppuccin macchiato/latte
 
 ## Keyboard reference
@@ -63,9 +63,9 @@ config.
 | `<leader>cf` | Format buffer |
 | `<leader>cd` | Line diagnostics |
 | `]d` / `[d` | Next / previous diagnostic |
-| `<leader>oa` | Ask OpenCode about selection/cursor (`@this`) |
-| `<leader>os` | OpenCode menu (prompts, commands, sessions) |
-| `go{motion}` | Send a motion/range to OpenCode |
+| `<leader>hc` | Toggle Hermes chat (CodeCompanion) |
+| `<leader>ha` | CodeCompanion actions palette |
+| `<leader>hs` | Add visual selection to Hermes chat (Visual mode) |
 | `<leader>gg` | Lazygit |
 | `<leader>tc` | Toggle catppuccin macchiato (dark) / latte (light) |
 
@@ -99,12 +99,13 @@ config.
 | `<leader>S` | Select Scratch Buffer |
 | `<leader>|` | Split Window Right |
 
-#### AI / OpenCode
+#### AI / Hermes (CodeCompanion)
 
 | Key | Action |
 |---|---|
-| `<leader>oa` | Ask OpenCode |
-| `<leader>os` | OpenCode menu |
+| `<leader>hc` | Toggle Hermes chat |
+| `<leader>ha` | CodeCompanion actions |
+| `<leader>hs` | Add visual selection to Hermes chat (Visual mode) |
 
 #### Buffers
 
@@ -229,6 +230,7 @@ config.
 | Key | Action |
 |---|---|
 | `<leader>tc` | Toggle catppuccin light/dark |
+| `<leader>te` | Toggle everforest hard dark / light |
 | `<leader>tf` | New terminal (float) |
 | `<leader>th` | New terminal (bottom) |
 | `<leader>tv` | New terminal (right) |
@@ -499,7 +501,7 @@ lua/plugins/         -- one file per concern
   windows.lua        -- smart-splits, bufferline
   terminal.lua       -- snacks terminals
   editor.lua         -- fzf-lua extra, blink.cmp pin
-  ai.lua             -- opencode.nvim
+  ai.lua             -- codecompanion.nvim + Hermes ACP adapter
   formatters.lua     -- ruff (python), clang-format (c/cpp)
 ```
 

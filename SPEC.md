@@ -16,8 +16,8 @@ while inheriting sane, maintained defaults.
 
 Non-goals (explicitly out of scope):
 
-- avante.nvim / codecompanion.nvim — the opencode integration covers the AI
-  workflow.
+- avante.nvim — codecompanion.nvim now covers the in-editor AI workflow via
+  Hermes ACP.
 - vim-tmux-navigator — superseded by smart-splits (goal 1).
 - Inline token-level LLM autocompletion — optional future item (goal 3).
 - Session persistence frameworks — later, if needed.
@@ -80,13 +80,14 @@ Intent:
 - LSP, completion, formatting, snippets and treesitter work out of the box
   from LazyVim defaults (nvim-lspconfig + mason + blink.cmp). Config code for
   this should be near zero — only language lists and small tweaks.
-- The optional layer: editor-aware AI through opencode. Send prompts with
-  context (`@this` selection/cursor, `@buffer`, `@diagnostics`) from inside
-  nvim to the running opencode daemon (OpenCode Go provider); review agent
-  edits as diffs with per-hunk accept/reject; buffers reload automatically
-  when the agent edits files.
+- The optional layer: editor-aware AI through CodeCompanion's chat buffer,
+  backed by Hermes over ACP. The shell's profile hook picks the Hermes profile
+  from the working directory; prompts carry editor context, Hermes applies
+  edits through its own tools, and CodeCompanion shows tool activity and diffs
+  with approval controls.
 
-Preferred approach: opencode.nvim. A blink.cmp LLM-completion source is
+Preferred approach: codecompanion.nvim with a custom `hermes` ACP adapter.
+A blink.cmp LLM-completion source is
 parked as a future optional add-on, not part of the v1 build. blink.cmp is
 pinned to `version = "1.*"`: v1 ships prebuilt binaries (glibc), while v2
 requires Neovim 0.12+ and an in-nvim Cargo build — re-evaluate after Neovim
@@ -145,7 +146,7 @@ Intent:
 3. Install a fresh LazyVim starter here; keep `catppuccin` (macchiato/latte
    toggle) from the old config.
 4. Implement goals as a small number of override files mirroring the goal
-   structure: windows (goal 1), terminal (goal 2), ai/opencode (goal 3),
+   structure: windows (goal 1), terminal (goal 2), ai/hermes (goal 3),
    editor/search (goal 4).
 5. Update `~/.tmux.conf` with the navigation block (goal 1 requirement).
 6. Verify with `:Lazy sync`, `:checkhealth`; migrate harpoon-style file
@@ -158,5 +159,5 @@ Intent:
   spec; nothing else needs memorizing.
 - Goal checks: can open 4+ arbitrary splits incl. two terminals, navigate all
   of them without touching the mouse; completion is LSP-backed and instant;
-  `opencode` edits flow back into open buffers as reviewable diffs; a filename
+  Hermes edits flow back into open buffers as reviewable diffs; a filename
   substring opens any repo file in under a second.
